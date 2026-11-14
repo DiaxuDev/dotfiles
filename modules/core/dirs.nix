@@ -26,6 +26,7 @@ in
         _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${xdg.data.directory}/java";
         ANDROID_HOME = "${xdg.data.directory}/android";
         ANDROID_USER_HOME = "${xdg.state.directory}/android";
+        GRADLE_USER_HOME = "${xdg.data.directory}/gradle";
 
         # DuckDB for some reason allows custom dir only for the history file
         # ~/.duckdbrc and ~/.duckdb/ have to be in the home dir
