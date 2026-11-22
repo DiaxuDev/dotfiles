@@ -18,6 +18,7 @@
         font_size = 10;
         shell_integration = "enabled";
         tab_bar_style = "slant";
+        remember_window_size = "no"; # see https://github.com/kovidgoyal/kitty/issues/10442
       }
       // (with config.cfg.meta.colors.hex; {
         foreground = fg1;
