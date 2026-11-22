@@ -19,7 +19,15 @@ in
 
   config = mkIf cfg.enable {
     hj = {
-      packages = [ pkgs.prismlauncher ];
+      packages = [
+        (pkgs.prismlauncher.override {
+          # analog audio mod requires these
+          additionalPrograms = with pkgs; [
+            ffmpeg
+            yt-dlp
+          ];
+        })
+      ];
 
       xdg.data.files = {
         "PrismLauncher/themes/${theme.themeName}".source =
