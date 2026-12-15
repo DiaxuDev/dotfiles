@@ -21,10 +21,12 @@ in
     hj = {
       packages = [
         (pkgs.prismlauncher.override {
-          # analog audio mod requires these
           additionalPrograms = with pkgs; [
+            # analog audio mod requires these
             ffmpeg
             yt-dlp
+            # buildprint uses tinyfiledialogs which needs this
+            zenity
           ];
         })
       ];
