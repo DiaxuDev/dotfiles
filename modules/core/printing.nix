@@ -4,6 +4,9 @@
     enable = true;
   };
 
+  # prevent cups-browsed from hanging on shutdown, taken from fazzi
+  systemd.services.cups-browsed.after = [ "cups.service" ];
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
@@ -16,9 +19,11 @@
   };
 
   services.udev.packages = [ pkgs.sane-airscan ];
+
   users.users.${config.cfg.meta.username}.extraGroups = [
     "scanner"
     "lp"
   ];
+
   environment.systemPackages = [ pkgs.kdePackages.skanpage ];
 }
