@@ -55,7 +55,7 @@ in
 
     apply =
       let
-        mkConverted = colors: convert: mapAttrs (_: color: convert color) colors;
+        mkConverted = colors: convert: mapAttrs (_: convert) colors;
         mkFormat = colors: convert: mkConverted colors convert // { __functor = mkConverted; };
       in
       colors: {
@@ -65,32 +65,30 @@ in
         hex = mkFormat colors (color: "#${color}");
       };
 
-    default = (
-      { config, ... }: {
-        bg0 = "292828";
-        bg1 = "32302f";
-        bg2 = "504945";
-        bg3 = "665c54";
+    default = { config, ... }: {
+      bg0 = "292828";
+      bg1 = "32302f";
+      bg2 = "504945";
+      bg3 = "665c54";
 
-        fg0 = "bdae93";
-        fg1 = "ddc7a1";
-        fg2 = "ebdbb2";
-        fg3 = "fbf1c7";
+      fg0 = "bdae93";
+      fg1 = "ddc7a1";
+      fg2 = "ebdbb2";
+      fg3 = "fbf1c7";
 
-        black = config.bg2;
-        red = "ea6962";
-        green = "a9b665";
-        yellow = "d8a657";
-        blue = "7daea3";
-        magenta = "d3869b";
-        cyan = "89b482";
-        white = config.fg1;
+      black = config.bg2;
+      red = "ea6962";
+      green = "a9b665";
+      yellow = "d8a657";
+      blue = "7daea3";
+      magenta = "d3869b";
+      cyan = "89b482";
+      white = config.fg1;
 
-        bright-black = config.bg3;
-        bright-white = config.fg3;
+      bright-black = config.bg3;
+      bright-white = config.fg3;
 
-        primary = config.green;
-      }
-    );
+      primary = config.green;
+    };
   };
 }

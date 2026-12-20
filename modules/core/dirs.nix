@@ -14,7 +14,7 @@ in
   hj = {
     environment.sessionVariables =
       let
-        xdg = config.hj.xdg;
+        inherit (config.hj) xdg;
       in
       {
         CUDA_CACHE_PATH = "${xdg.cache.directory}/nv";
