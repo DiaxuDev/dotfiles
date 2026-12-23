@@ -22,15 +22,15 @@ let
   themeName = "Ore UI - ${lib.toSentenceCase theme} ${lib.toSentenceCase variant}";
   iconThemeName = "Ore UI - Icon Pack";
 in
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ore-ui";
-  version = "1.1-unstable-2026-09-18";
+  version = "1.2";
 
   src = fetchFromGitHub {
     owner = "ninsent";
     repo = "Ore-UI-theme-pack";
-    rev = "0182e27d2d5e18b1ad46b282c3bb1f51b4183853";
-    hash = "sha256-+t3a5JZDktqwiDOXh2U1BjT5rEJ+wbLFFjOMm2LRCOY=";
+    tag = finalAttrs.version;
+    hash = "sha256-bIZUCKLDZW334s93OwvwewGiSrmPFADEoalhuDXlf1M=";
   };
 
   passthru = { inherit themeName iconThemeName; };
@@ -55,4 +55,4 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.mit;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})
