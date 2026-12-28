@@ -19,6 +19,11 @@
       url = "github:reekta92/clin-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{

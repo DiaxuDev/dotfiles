@@ -1,10 +1,14 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  inputs',
+  ...
+}:
 {
   hj = {
     # for an unknown reason nixd refuses to accept my custom formatter command so nixfmt is here as a workaround
     packages = with pkgs; [
       zed-editor
-      nixfmt
     ];
 
     xdg.config.files."zed/settings.json" = {
@@ -26,7 +30,8 @@
         languages = {
           Nix = {
             language_servers = [
-              "nixd"
+              "nib"
+              "!nixd"
               "!nil"
             ];
           };
@@ -35,8 +40,21 @@
           };
         };
         lsp = {
-          nixd = {
-            binary.path = lib.getExe pkgs.nixd;
+          nib = {
+            binary = {
+              path = lib.getExe inputs'.nib.packages.default;
+              # This should be set by the extension but
+              # since the path is also set here zed ignores
+              # lsp configuration provided by the extension alltogether
+              # See https://github.com/zed-industries/zed/issues/45209
+              arguments = [ "lsp" ];
+            };
+            settings = {
+              configurationPreference = "filesystemFirst";
+              configuration = {
+                format.command = [ (lib.getExe pkgs.nixfmt) ];
+              };
+            };
           };
           package-version-server.binary.path = lib.getExe pkgs.package-version-server;
         };
@@ -45,5 +63,7 @@
         };
       };
     };
+
+    xdg.data.files."zed/extensions/installed/nib".source = inputs'.nib.packages.zed-extension;
   };
 }
