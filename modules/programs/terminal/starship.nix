@@ -19,7 +19,6 @@
                 "$git_commit"
                 "$git_state"
                 "$git_status"
-                "$direnv"
                 "$nix_shell"
               ];
 
@@ -34,11 +33,6 @@
           directory = {
             format = styled "$read_only" "$read_only_style" + styled' "$path ";
             read_only = " ";
-          };
-
-          direnv = {
-            disabled = false;
-            format = styled' "$symbol$loaded ";
           };
 
           nix_shell = {

@@ -24,6 +24,14 @@
       url = "github:manic-systems/nib";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    cade = {
+      url = "github:manic-systems/cade";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        fenix.follows = "";
+      };
+    };
   };
   outputs =
     inputs@{

@@ -4,8 +4,8 @@
     ./television
     ./zsh
     ./btop.nix
+    ./cade.nix
     ./clin.nix
-    ./direnv.nix
     ./git.nix
     ./starship.nix
     ./tealdeer.nix
