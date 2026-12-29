@@ -1,7 +1,8 @@
 {
   imports = [
+    ./binds.nix
     ./config.nix
-    ./cursor.nix
+    ./options.nix
   ];
 
   programs.hyprland.enable = true;

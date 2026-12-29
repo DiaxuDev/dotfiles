@@ -3,6 +3,7 @@
     ./hardware
     ./hyprland
     ./boot.nix
+    ./cursor.nix
     ./dirs.nix
     ./fonts.nix
     ./gtk.nix

@@ -27,38 +27,25 @@
 
   };
 
-  cfg.hyprland.binds = [
-    {
-      key = "XF86AudioRaiseVolume";
+  cfg.hyprland.binds = {
+    "XF86AudioRaiseVolume" = {
       exec = ''hl.dsp.exec_raw("swayosd-client --output-volume raise")'';
-      flags = [ "repeating" ];
-    }
-    {
-      key = "XF86AudioLowerVolume";
+      flags = {
+        repeating = true;
+      };
+    };
+    "XF86AudioLowerVolume" = {
       exec = ''hl.dsp.exec_raw("swayosd-client --output-volume lower")'';
-      flags = [ "repeating" ];
-    }
-    {
-      key = "XF86AudioMute";
-      exec = ''hl.dsp.exec_raw("swayosd-client --output-volume mute-toggle")'';
-    }
-    {
-      key = "XF86AudioPlay";
-      exec = ''hl.dsp.exec_raw("swayosd-client --playerctl play-pause")'';
-    }
-  ]
-  ++ lib.optionals config.cfg.meta.isLaptop [
-    {
-      key = "XF86AudioMicMute";
-      exec = ''hl.dsp.exec_raw("swayosd-client --input-volume mute-toggle")'';
-    }
-    {
-      key = "XF86MonBrightnessUp";
-      exec = ''hl.dsp.exec_raw("swayosd-client --brightness +10")'';
-    }
-    {
-      key = "XF86MonBrightnessDown";
-      exec = ''hl.dsp.exec_raw("swayosd-client --brightness -10")'';
-    }
-  ];
+      flags = {
+        repeating = true;
+      };
+    };
+    "XF86AudioMute" = ''hl.dsp.exec_raw("swayosd-client --output-volume mute-toggle")'';
+    "XF86AudioPlay" = ''hl.dsp.exec_raw("swayosd-client --playerctl play-pause")'';
+  }
+  // lib.optionalAttrs config.cfg.meta.isLaptop {
+    "XF86AudioMicMute" = ''hl.dsp.exec_raw("swayosd-client --input-volume mute-toggle")'';
+    "XF86MonBrightnessUp" = ''hl.dsp.exec_raw("swayosd-client --brightness +10")'';
+    "XF86MonBrightnessDown" = ''hl.dsp.exec_raw("swayosd-client --brightness -10")'';
+  };
 }

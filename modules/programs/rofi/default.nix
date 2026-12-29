@@ -26,14 +26,8 @@
     '';
   };
 
-  cfg.hyprland.binds = [
-    {
-      key = "SUPER + r";
-      exec = ''hl.dsp.exec_raw("rofi -show drun")'';
-    }
-    {
-      key = "SUPER + period";
-      exec = ''hl.dsp.exec_raw("rofi -show emoji -modi emoji")'';
-    }
-  ];
+  cfg.hyprland.binds = {
+    "SUPER + R" = ''hl.dsp.exec_raw("rofi -show drun")'';
+    "SUPER + PERIOD" = ''hl.dsp.exec_raw("rofi -show emoji -modi emoji")'';
+  };
 }

@@ -32,45 +32,40 @@
   };
 
   cfg.hyprland = {
-    settings.misc = {
-      disable_hyprland_logo = true; # disable the default background
-      disable_splash_rendering = true; # disable default splash rendering
+    config.misc = {
+      disable_hyprland_logo = true;
+      disable_splash_rendering = true;
     };
 
-    binds = [
-      {
-        key = "SUPER + F8";
-        exec =
-          let
-            script = pkgs.writeShellApplication {
-              name = "toggle-wallpaper";
-              runtimeInputs = with pkgs; [
-                hyprland
-                jq
-                wpaperd
-              ];
-              text = ''
-                monitor=$(hyprctl monitors -j | jq 'first(.[] | select(.focused)).name' -r)
-                current=$(wpaperctl get "$monitor")
+    binds."SUPER + F8" =
+      let
+        script = pkgs.writeShellApplication {
+          name = "toggle-wallpaper";
+          runtimeInputs = with pkgs; [
+            hyprland
+            jq
+            wpaperd
+          ];
+          text = ''
+            monitor=$(hyprctl monitors -j | jq 'first(.[] | select(.focused)).name' -r)
+            current=$(wpaperctl get "$monitor")
 
-                case $(basename "$(readlink -f "$current")") in
-                    "diaxuchan.png")
-                        new="diaxuchan_alt.png"
-                        ;;
-                    "diaxuchan_alt.png")
-                        new="diaxuchan.png"
-                        ;;
-                    *)
-                        exit 0
-                        ;;
-                esac
+            case $(basename "$(readlink -f "$current")") in
+                "diaxuchan.png")
+                    new="diaxuchan_alt.png"
+                    ;;
+                "diaxuchan_alt.png")
+                    new="diaxuchan.png"
+                    ;;
+                *)
+                    exit 0
+                    ;;
+            esac
 
-                wpaperctl set "$HOME/.local/share/wallpapers/$new"
-              '';
-            };
-          in
-          ''hl.dsp.exec_raw("${lib.getExe script}")'';
-      }
-    ];
+            wpaperctl set "$HOME/.local/share/wallpapers/$new"
+          '';
+        };
+      in
+      ''hl.dsp.exec_raw("${lib.getExe script}")'';
   };
 }

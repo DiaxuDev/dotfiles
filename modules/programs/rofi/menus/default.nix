@@ -18,20 +18,12 @@ let
   wallpapers = callMenu ./wallpapers.nix { };
 in
 {
-  cfg.hyprland.binds = [
-    {
-      key = "SUPER + escape";
-      exec = ''hl.dsp.exec_raw("${lib.getExe power}")'';
-    }
-    {
-      key = "print";
-      exec = ''hl.dsp.exec_raw("${lib.getExe screenshot} copy")'';
-    }
-    {
-      key = "SHIFT+print";
-      exec = ''hl.dsp.exec_raw("${lib.getExe screenshot} edit")'';
-    }
-  ];
+  cfg.hyprland.binds = {
+    "SUPER + ESCAPE" = ''hl.dsp.exec_raw("${lib.getExe power}")'';
+
+    "PRINT" = ''hl.dsp.exec_raw("${lib.getExe screenshot} copy")'';
+    "SHIFT + PRINT" = ''hl.dsp.exec_raw("${lib.getExe screenshot} edit")'';
+  };
 
   hj.packages = [
     (pkgs.makeDesktopItem {

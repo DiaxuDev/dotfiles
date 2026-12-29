@@ -6,10 +6,5 @@
     qalculate-qt
   ];
 
-  cfg.hyprland.binds = [
-    {
-      key = "XF86Calculator";
-      exec = ''hl.dsp.exec_raw("qalculate-qt")'';
-    }
-  ];
+  cfg.hyprland.binds.XF86Calculator = ''hl.dsp.exec_raw("qalculate-qt")'';
 }
