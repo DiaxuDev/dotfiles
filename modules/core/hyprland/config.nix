@@ -62,6 +62,9 @@ in
         kb_options = "kpdl:dot";
         numlock_by_default = true;
       };
+      misc = {
+        on_focus_under_fullscreen = 1;
+      };
       debug.disable_logs = false;
       debug.disable_time = false;
     };
